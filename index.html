@@ -1,0 +1,1116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for You ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-image: url("IMG_6416.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+}
+
+/* OPENING SCREEN */
+
+.opening-screen {
+    animation: fadeIn 1.5s ease;
+}
+
+.opening-title {
+    font-family: "Brush Script MT", cursive;
+    font-size: 42px;
+    font-weight: normal;
+    color: #796c5d;
+    margin-bottom: 40px;
+}
+
+.open-button {
+    background: rgba(255, 252, 243, 0.9);
+    border: 1px solid #c7b9a5;
+    padding: 17px 28px;
+    color: #716050;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    line-height: 1.7;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 5px 20px rgba(80, 65, 45, 0.12);
+}
+
+.open-button:hover {
+    background: #fffdf6;
+    transform: translateY(-3px);
+}
+
+.open-button:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+/* ENVELOPE */
+
+.envelope-wrapper {
+    position: relative;
+    width: 290px;
+    height: 190px;
+    margin: 0 auto 45px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #e9dfcc;
+    border: 1px solid #c5b69f;
+    box-shadow: 0 12px 30px rgba(70,55,40,0.2);
+    border-radius: 3px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #e9dfcc;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+    z-index: 4;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #d8c9b1;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform 0.9s ease;
+    z-index: 5;
+}
+
+.envelope-letter {
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    top: 8%;
+    left: 7.5%;
+    background: #fffaf0;
+    z-index: 2;
+    transition: transform 1s ease;
+}
+
+.seal {
+    position: absolute;
+    top: 44%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #9d6560;
+    color: #f8eee0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    z-index: 6;
+    transition: opacity 0.4s;
+}
+
+.envelope-wrapper.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-wrapper.open .envelope-letter {
+    transform: translateY(-110px);
+}
+
+.envelope-wrapper.open .seal {
+    opacity: 0;
+}
+
+/* QUOTE SCREEN */
+
+.quote-screen {
+    display: none;
+    width: 100%;
+}
+
+.quote-card {
+    background-image: url("IMG_6414.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #f5eee2;
+
+    padding: 55px 45px;
+    border: 1px solid rgba(177,158,130,0.7);
+    box-shadow: 0 15px 45px rgba(70,55,40,0.2);
+
+    position: relative;
+    overflow: hidden;
+}
+
+.quote-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,251,239,0.22);
+    pointer-events: none;
+}
+
+.quote-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.subtitle {
+    color: #8e7963;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: "Brush Script MT", cursive;
+    font-size: 52px;
+    font-weight: normal;
+    color: #74604f;
+}
+
+.decoration {
+    font-size: 25px;
+    color: #a18b72;
+    margin: 20px 0;
+}
+
+/* QUOTE TYPOGRAPHY */
+
+.quote-content {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#quote {
+    font-family: "Brush Script MT", cursive;
+    font-size: 39px;
+    font-weight: normal;
+    line-height: 1.45;
+    color: #675747;
+    margin-bottom: 22px;
+}
+
+#author {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: #89755e;
+    letter-spacing: 1px;
+}
+
+/* DAILY SONG RECOMMENDATION */
+
+.song-box {
+    margin-top: 30px;
+    padding: 20px 15px;
+    background: rgba(255,250,239,0.55);
+    border-top: 1px solid rgba(140,120,95,0.35);
+    border-bottom: 1px solid rgba(140,120,95,0.35);
+}
+
+.song-label {
+    font-size: 10px;
+    color: #89755e;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+#song {
+    font-family: "Brush Script MT", cursive;
+    font-size: 30px;
+    color: #715b48;
+}
+
+#artist {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    color: #89755e;
+    margin-top: 5px;
+}
+
+/* BACKGROUND MUSIC CONTROL */
+
+.music-section {
+    margin-top: 25px;
+    padding: 12px;
+}
+
+.music-title {
+    font-size: 10px;
+    color: #89755e;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.music-button {
+    background: transparent;
+    border: 1px solid #ad987c;
+    color: #75614d;
+    padding: 10px 20px;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+/* ACTION BUTTONS */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.action-button {
+    background: #98816b;
+    color: #fffaf0;
+    border: 1px solid #98816b;
+    padding: 13px 22px;
+    font-size: 12px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.action-button:hover {
+    background: #77624f;
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background: transparent;
+    color: #806b55;
+    border: 1px solid #ad987c;
+}
+
+.secondary-button:hover {
+    background: rgba(255,255,255,0.4);
+    color: #66513e;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #89755e;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#message {
+    margin-top: 15px;
+    color: #806b55;
+    font-size: 12px;
+    min-height: 15px;
+}
+
+/* ANIMATIONS */
+
+.quote-animation {
+    animation: letterAppear 1.2s ease;
+}
+
+@keyframes letterAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.97);
+    }
+
+    60% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+        background-attachment: scroll;
+    }
+
+    .quote-card {
+        padding: 40px 23px;
+    }
+
+    h1 {
+        font-size: 43px;
+    }
+
+    #quote {
+        font-size: 32px;
+    }
+
+    #song {
+        font-size: 27px;
+    }
+
+    .quote-content {
+        min-height: 180px;
+    }
+
+    .envelope-wrapper {
+        width: 250px;
+        height: 165px;
+    }
+
+    .opening-title {
+        font-size: 34px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- OPENING SCREEN -->
+
+<section class="opening-screen" id="openingScreen">
+
+    <p class="opening-title">
+        A Little Something for You
+    </p>
+
+    <div class="envelope-wrapper" id="envelope"
+         onclick="openLetter()">
+
+        <div class="envelope">
+            <div class="envelope-letter"></div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="seal">♡</div>
+        </div>
+
+    </div>
+
+    <button class="open-button" id="openButton"
+            onclick="openLetter()">
+
+        Click here to get your motivational quote for today ♡
+
+    </button>
+
+</section>
+
+
+<!-- MOTIVATIONAL LETTER -->
+
+<section class="quote-screen" id="quoteScreen">
+
+    <div class="quote-card" id="quoteCard">
+
+        <div class="quote-inner">
+
+            <p class="subtitle">A LETTER FOR YOU</p>
+
+            <h1>Daily Inspiration</h1>
+
+            <div class="decoration">✧ ♡ ✧</div>
+
+            <div class="quote-content">
+                <p id="quote"></p>
+                <p id="author"></p>
+            </div>
+
+            <!-- DAILY SONG -->
+
+            <div class="song-box">
+
+                <p class="song-label">
+                    YOUR SONG FOR TODAY
+                </p>
+
+                <p id="song"></p>
+                <p id="artist"></p>
+
+            </div>
+
+            <!-- CONTINUOUS BACKGROUND MUSIC -->
+
+            <div class="music-section">
+
+                <p class="music-title">
+                    A LITTLE MUSIC WHILE YOU READ
+                </p>
+
+                <button class="music-button"
+                        id="musicButton"
+                        onclick="toggleMusic()">
+
+                    ♫ Pause Background Music
+
+                </button>
+
+            </div>
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <button class="action-button"
+                        onclick="generateQuote()">
+                    Generate Another Quote ✧
+                </button>
+
+                <button class="action-button secondary-button"
+                        onclick="copyQuote()">
+                    Copy Quote
+                </button>
+
+                <button class="action-button secondary-button"
+                        onclick="goBack()">
+                    Close Letter
+                </button>
+
+            </div>
+
+            <p id="message"></p>
+
+            <p class="footer">
+                Be gentle with yourself. Better days are ahead.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- =====================================
+     CICOBUFF BACKGROUND MUSIC
+     Starts with the FIRST BUTTON CLICK.
+     Continues throughout the website.
+===================================== -->
+
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="cicobuff.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+/* =====================================
+   1. MOTIVATIONAL QUOTES
+===================================== */
+
+const quotes = [
+
+{
+text: "When it is dark enough, you can see the stars.",
+author: "Ralph Waldo Emerson"
+},
+
+{
+text: "The world is round and the place which may seem like the end may also be only the beginning.",
+author: "Ivy Baker Priest"
+},
+
+{
+text: "It is not the mountain we conquer but ourselves.",
+author: "Edmund Hillary"
+},
+
+{
+text: "I have sometimes been wildly, despairingly, acutely miserable, but through it all I still know quite certainly that just to be alive is a grand thing.",
+author: "Agatha Christie"
+},
+
+{
+text: "Perhaps everything terrible is in its deepest being something helpless that wants help from us.",
+author: "Rainer Maria Rilke"
+},
+
+{
+text: "Courage doesn't always roar. Sometimes courage is the quiet voice at the end of the day saying, 'I will try again tomorrow.'",
+author: "Mary Anne Radmacher"
+},
+
+{
+text: "Strength does not come from physical capacity. It comes from an indomitable will.",
+author: "Mahatma Gandhi"
+},
+
+{
+text: "In the depth of winter, I finally learned that within me there lay an invincible summer.",
+author: "Albert Camus"
+},
+
+{
+text: "Be miserable. Or motivate yourself. Whatever has to be done, it's always your choice.",
+author: "Wayne Dyer"
+},
+
+{
+text: "Some people believe holding on and hanging in there are signs of great strength. However, there are times when it takes much more strength to know when to let go and then do it.",
+author: "Ann Landers"
+},
+
+{
+text: "Where there is no struggle, there is no strength.",
+author: "Oprah"
+},
+
+{
+text: "That which does not kill us makes us stronger.",
+author: "Friedrich Nietzsche"
+},
+
+{
+text: "Make up your mind that no matter what comes your way, no matter how difficult, no matter how unfair, you will do more than simply survive. You will thrive in spite of it.",
+author: "Joel Osteen"
+},
+
+{
+text: "Man can live about forty days without food, about three days without water, about eight minutes without air, but only for one second without hope.",
+author: "Hal Lindsey"
+},
+
+{
+text: "Inside of a ring or out, ain't nothing wrong with going down. It's staying down that's wrong.",
+author: "Muhammad Ali"
+},
+
+{
+text: "In times of great stress or adversity, it's always best to keep busy, to plow your anger and your energy into something positive.",
+author: "Lee Iacocca"
+},
+
+{
+text: "You have power over your mind – not outside events. Realize this, and you will find strength.",
+author: "Marcus Aurelius"
+},
+
+{
+text: "At any given moment you have the power to say: This is not how the story is going to end.",
+author: "Christine Mason Miller"
+},
+
+{
+text: "With the new day comes new strength and new thoughts.",
+author: "Eleanor Roosevelt"
+},
+
+{
+text: "Adversity is like a strong wind. It tears away from us all but the things that cannot be torn, so that we see ourselves as we really are.",
+author: "Arthur Golden"
+},
+
+{
+text: "You gain strength, courage, and confidence by every experience in which you really stop to look fear in the face. You are able to say to yourself, 'I lived through this horror. I can take the next thing that comes along.'",
+author: "Eleanor Roosevelt"
+},
+
+{
+text: "The ultimate measure of a man is not where he stands in moments of comfort and convenience, but where he stands at times of challenge and controversy.",
+author: "Martin Luther King, Jr."
+},
+
+{
+text: "When you come to the end of your rope, tie a knot and hang on.",
+author: "Franklin D. Roosevelt"
+},
+
+{
+text: "Anyone can give up, it's the easiest thing in the world to do. But to hold it together when everyone else would understand if you fell apart, that's true strength.",
+author: "Evangeline Love"
+},
+
+{
+text: "I am not a product of circumstances. I am a product of my decisions.",
+author: "Stephen Covey"
+},
+
+{
+text: "Life is not about how fast you run or how high you climb but how well you bounce.",
+author: "Vivian Komori"
+},
+
+{
+text: "Dealing with it is the operative word. I found myself at seven years not battling it. Not struggling with it. Not suffering from it. Not breaking under the burden of it, but dealing with it.",
+author: "Michael J. Fox"
+},
+
+{
+text: "Hope is being able to see that there is light despite all of the darkness.",
+author: "Desmond Tutu"
+},
+
+{
+text: "I don't think of all the misery, but of the beauty that still remains.",
+author: "Anne Frank"
+},
+
+{
+text: "I am fundamentally an optimist. Whether that comes from nature or nurture, I cannot say. Part of being optimistic is keeping one's head pointed toward the sun, one's feet moving forward.",
+author: "Nelson Mandela"
+},
+
+{
+text: "To live without hope is to cease to live.",
+author: "Fyodor Dostoyevsky"
+},
+
+{
+text: "You don't drown by falling in the water, you drown by staying there.",
+author: "Robert Jordan"
+},
+
+{
+text: "Promise me you'll always remember: You're braver than you believe, and stronger than you seem, and smarter than you think.",
+author: "Christopher Robin to Pooh, A.A. Milne"
+},
+
+{
+text: "Hope is important because it can make the present moment less difficult to bear. If we believe that tomorrow will be better, we can bear a hardship today.",
+author: "Thich Nhat Hanh"
+},
+
+{
+text: "Lord, make me an instrument of your peace; where there is hatred, let me sow love; where there is injury, pardon; where there is doubt, faith; where there is despair, hope; where there is darkness, light; and where there is sadness, joy.",
+author: "Francis of Assisi"
+},
+
+{
+text: "Scared and sacred are spelled with the same letters. Awful proceeds from the same root word as awesome. Terrify and terrific. Every negative experience holds the seed of transformation.",
+author: "Alan Cohen"
+},
+
+{
+text: "And once the storm is over, you won't remember how you made it through, how you managed to survive. You won't even be sure whether the storm is really over. But one thing is certain. When you come out of the storm, you won't be the same person who walked in. That's what this storm's all about.",
+author: "Haruki Murakami"
+},
+
+{
+text: "There are far, far better things ahead than anything we leave behind.",
+author: "C. S. Lewis"
+},
+
+{
+text: "What the caterpillar calls the end of the world, the master calls a butterfly.",
+author: "Richard Bach"
+},
+
+{
+text: "The sun always comes up. Spring always comes after winter. The river always reaches the ocean. Always.",
+author: "Maxime Lagacé"
+},
+
+{
+text: "The trick is in what one emphasizes. We either make ourselves miserable, or we make ourselves happy. The amount of work is the same.",
+author: "Carlos Castaneda"
+},
+
+{
+text: "It's not what happens to you, but how you react to it that matters.",
+author: "Epictetus"
+},
+
+{
+text: "It is not the strongest or the most intelligent who will survive but those who can best manage change.",
+author: "Charles Darwin"
+},
+
+{
+text: "Sometimes good things fall apart so better things can fall together.",
+author: "Marilyn Monroe"
+},
+
+{
+text: "I am determined to be cheerful and happy in whatever situation I may find myself. For I have learned that the greater part of our misery or unhappiness is determined not by our circumstance but by our disposition.",
+author: "Martha Washington"
+},
+
+{
+text: "When we are no longer able to change a situation, we are challenged to change ourselves.",
+author: "Viktor Frankl"
+},
+
+{
+text: "No one knows enough to be a pessimist.",
+author: "Wayne Dyer"
+},
+
+{
+text: "Always say 'yes' to the present moment. What could be more futile, more insane, than to create inner resistance to what already is? Surrender to what is. Say 'yes' to life — and see how life suddenly starts working for you rather than against you.",
+author: "Eckhart Tolle"
+},
+
+{
+text: "When you come to the edge of all that you know, you must believe one of two things: there will be ground to stand on… or you will grow wings to fly.",
+author: "O. R. Melling"
+}
+
+];
+
+
+/* =====================================
+   2. DAILY SONG RECOMMENDATIONS
+
+   These songs change with every quote.
+   They are separate from Cicobuff.
+===================================== */
+
+const songs = [
+
+{ title: "Vienna", artist: "Billy Joel" },
+
+{ title: "The Climb", artist: "Miley Cyrus" },
+
+{ title: "Unwritten", artist: "Natasha Bedingfield" },
+
+{ title: "Rainbow", artist: "Kacey Musgraves" },
+
+{ title: "Dog Days Are Over", artist: "Florence + The Machine" },
+
+{ title: "Keep Your Head Up", artist: "Ben Howard" },
+
+{ title: "Fix You", artist: "Coldplay" },
+
+{ title: "A Sky Full of Stars", artist: "Coldplay" },
+
+{ title: "Beautiful", artist: "Christina Aguilera" },
+
+{ title: "I Lived", artist: "OneRepublic" },
+
+{ title: "Brave", artist: "Sara Bareilles" },
+
+{ title: "Rise Up", artist: "Andra Day" },
+
+{ title: "Landslide", artist: "Fleetwood Mac" },
+
+{ title: "Here Comes the Sun", artist: "The Beatles" },
+
+{ title: "Shake It Out", artist: "Florence + The Machine" },
+
+{ title: "Flowers", artist: "Miley Cyrus" },
+
+{ title: "Unstoppable", artist: "Sia" },
+
+{ title: "Saturn", artist: "SZA" },
+
+{ title: "Sweet Disposition", artist: "The Temper Trap" },
+
+{ title: "Vienna", artist: "Billy Joel" }
+
+];
+
+
+/* =====================================
+   3. OPEN ENVELOPE + START CICOBUFF
+===================================== */
+
+let isOpened = false;
+
+async function openLetter() {
+
+    if (isOpened) return;
+
+    isOpened = true;
+
+    const button = document.getElementById("openButton");
+    const envelope = document.getElementById("envelope");
+    const music = document.getElementById("backgroundMusic");
+
+    button.disabled = true;
+
+    // ENVELOPE ANIMATION
+    envelope.classList.add("open");
+
+    // START CICOBUFF IMMEDIATELY
+    music.volume = 0.35;
+
+    try {
+
+        await music.play();
+
+        document.getElementById("musicButton").textContent =
+            "♫ Pause Background Music";
+
+    } catch (error) {
+
+        console.log("Music playback failed:", error);
+
+        document.getElementById("musicButton").textContent =
+            "♫ Play Background Music";
+
+    }
+
+    // SHOW LETTER AFTER ENVELOPE ANIMATION
+
+    setTimeout(() => {
+
+        document.getElementById("openingScreen").style.display =
+            "none";
+
+        document.getElementById("quoteScreen").style.display =
+            "block";
+
+        generateQuote();
+
+    }, 1200);
+
+}
+
+
+/* =====================================
+   4. GENERATE QUOTE + DAILY SONG
+===================================== */
+
+let previousQuote = -1;
+let previousSong = -1;
+
+function generateQuote() {
+
+    // RANDOM QUOTE
+
+    let quoteIndex;
+
+    do {
+
+        quoteIndex = Math.floor(Math.random() * quotes.length);
+
+    } while (
+        quoteIndex === previousQuote &&
+        quotes.length > 1
+    );
+
+    previousQuote = quoteIndex;
+
+    const selectedQuote = quotes[quoteIndex];
+
+
+    // RANDOM DAILY SONG
+
+    let songIndex;
+
+    do {
+
+        songIndex = Math.floor(Math.random() * songs.length);
+
+    } while (
+        songIndex === previousSong &&
+        songs.length > 1
+    );
+
+    previousSong = songIndex;
+
+    const selectedSong = songs[songIndex];
+
+
+    // ANIMATION
+
+    const card = document.getElementById("quoteCard");
+
+    card.classList.remove("quote-animation");
+
+    void card.offsetWidth;
+
+    card.classList.add("quote-animation");
+
+
+    // DISPLAY QUOTE
+
+    document.getElementById("quote").textContent =
+        '"' + selectedQuote.text + '"';
+
+    document.getElementById("author").textContent =
+        "— " + selectedQuote.author;
+
+
+    // DISPLAY DAILY SONG
+
+    document.getElementById("song").textContent =
+        selectedSong.title;
+
+    document.getElementById("artist").textContent =
+        "by " + selectedSong.artist;
+
+
+    document.getElementById("message").textContent = "";
+
+    // CICOBUFF IS NOT RESTARTED OR CHANGED HERE.
+}
+
+
+/* =====================================
+   5. BACKGROUND MUSIC CONTROL
+===================================== */
+
+function toggleMusic() {
+
+    const music = document.getElementById("backgroundMusic");
+
+    const button = document.getElementById("musicButton");
+
+    if (music.paused) {
+
+        music.play().then(() => {
+
+            button.textContent =
+                "♫ Pause Background Music";
+
+        }).catch(() => {
+
+            button.textContent =
+                "♫ Play Background Music";
+
+        });
+
+    } else {
+
+        music.pause();
+
+        button.textContent =
+            "♫ Play Background Music";
+
+    }
+
+}
+
+
+/* =====================================
+   6. COPY QUOTE
+===================================== */
+
+function copyQuote() {
+
+    const quote = document.getElementById("quote").textContent;
+
+    const author = document.getElementById("author").textContent;
+
+    const text = quote + "\n" + author;
+
+    const message = document.getElementById("message");
+
+    function fallbackCopy() {
+
+        const area = document.createElement("textarea");
+
+        area.value = text;
+
+        document.body.appendChild(area);
+
+        area.select();
+
+        try {
+
+            document.execCommand("copy");
+
+            message.textContent =
+                "Your letter has been copied! ♡";
+
+        } catch (error) {
+
+            message.textContent =
+                "Unable to copy quote.";
+
+        }
+
+        document.body.removeChild(area);
+
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+
+        navigator.clipboard.writeText(text)
+            .then(() => {
+
+                message.textContent =
+                    "Your letter has been copied! ♡";
+
+            })
+            .catch(fallbackCopy);
+
+    } else {
+
+        fallbackCopy();
+
+    }
+
+}
+
+
+/* =====================================
+   7. CLOSE LETTER
+===================================== */
+
+function goBack() {
+
+    document.getElementById("quoteScreen").style.display =
+        "none";
+
+    document.getElementById("openingScreen").style.display =
+        "block";
+
+    document.getElementById("envelope").classList.remove("open");
+
+    document.getElementById("openButton").disabled = false;
+
+    isOpened = false;
+
+    // CICOBUFF KEEPS PLAYING EVEN WHEN THE LETTER CLOSES.
+
+}
+
+</script>
+
+</body>
+</html>
